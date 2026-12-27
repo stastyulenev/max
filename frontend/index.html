@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1020">
+  <title>Планер 2027 — цели на год</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Анимированный фон -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <!-- Сезонные эффекты: солнце, листья, цветы -->
+  <div class="weather" aria-hidden="true"></div>
+  <!-- Идущий снег -->
+  <div class="snow" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="top-row">
+        <div class="brand">
+          <h1>Планер <span class="year-badge">2027</span></h1>
+          <p class="subtitle">цели на год — для себя и семьи</p>
+        </div>
+        <!-- Новогодние ёлки с гирляндами (только зимой) -->
+        <div class="trees" id="trees" aria-hidden="true">
+          <div class="tree t1">
+            <div class="tree-body"></div>
+            <span class="bulb b1"></span><span class="bulb b2"></span>
+            <span class="bulb b3"></span><span class="bulb b4"></span>
+            <span class="tree-star">⭐</span>
+          </div>
+          <div class="tree t2">
+            <div class="tree-body"></div>
+            <span class="bulb b1"></span><span class="bulb b2"></span>
+            <span class="bulb b3"></span><span class="bulb b4"></span>
+            <span class="tree-star">⭐</span>
+          </div>
+          <div class="tree t3">
+            <div class="tree-body"></div>
+            <span class="bulb b1"></span><span class="bulb b2"></span>
+            <span class="bulb b3"></span><span class="bulb b4"></span>
+            <span class="tree-star">⭐</span>
+          </div>
+        </div>
+      </div>
+      <div class="chips" id="memberChips"></div>
+    </header>
+
+    <main id="pages">
+      <!-- Цели -->
+      <section class="page active" id="page-goals">
+        <div class="stats" id="goalStats"></div>
+        <div class="chips small" id="areaFilter"></div>
+        <div class="goal-list" id="goalList"></div>
+      </section>
+
+      <!-- Колесо баланса -->
+      <section class="page" id="page-wheel">
+        <div class="card wheel-card">
+          <h2>Колесо баланса</h2>
+          <div class="segment year-seg" id="wheelYearSeg">
+            <button type="button" data-year="2026">2026</button>
+            <button type="button" data-year="2027" class="active">2027</button>
+          </div>
+          <div id="wheel"></div>
+          <p class="hint" id="wheelHint">Нажми на сектор, чтобы оценить сферу от 1 до 10</p>
+        </div>
+        <div class="card" id="wheelSummary"></div>
+      </section>
+
+      <!-- Копилка -->
+      <section class="page" id="page-savings">
+        <div class="card" id="savingsSummary"></div>
+        <div class="savings-list" id="savingsList"></div>
+      </section>
+
+      <!-- Вишлист -->
+      <section class="page" id="page-wishes">
+        <div class="card" id="wishesSummary"></div>
+        <div class="wish-list" id="wishList"></div>
+      </section>
+
+      <!-- Итоги года -->
+      <section class="page" id="page-review">
+        <div class="card">
+          <h2>📔 Итоги 2026</h2>
+          <p class="hint">Подведём итоги уходящего года — и с новой силой рванём в 2027-й</p>
+          <div id="reviewStats"></div>
+        </div>
+        <div class="card" id="reviewReport"></div>
+        <form class="card" id="reviewForm">
+          <p class="hint" style="margin-bottom:14px">
+            В каждом блоке выбери сферу из колеса баланса — она попадёт в отчёт.
+          </p>
+          <div class="review-block">
+            <label class="field">
+              <span>🏆 Главные достижения года</span>
+              <select name="achievement_area_id" id="achievementArea"></select>
+              <textarea name="achievements" rows="3" placeholder="Чем ты гордишься в этом году?"></textarea>
+            </label>
+          </div>
+          <div class="review-block">
+            <label class="field">
+              <span>🙏 Благодарность</span>
+              <select name="gratitude_area_id" id="gratitudeArea"></select>
+              <textarea name="gratitude" rows="3" placeholder="За и кого ты благодарен(на)?"></textarea>
+            </label>
+          </div>
+          <div class="review-block">
+            <label class="field">
+              <span>📚 Уроки и выводы</span>
+              <select name="insights_area_id" id="insightsArea"></select>
+              <textarea name="insights" rows="3" placeholder="Чему научился(ась)? Что изменишь?"></textarea>
+            </label>
+          </div>
+          <button class="btn primary" type="submit">Сохранить итоги</button>
+        </form>
+
+        <!-- Прошлогодние цели (2026) -->
+        <div class="card" id="reviewGoalsCard">
+          <h2>🎯 Цели 2026 года</h2>
+          <p class="hint">Добавь цели, которые ставил(а) на прошлый год, и отметь выполненные — они попадут в отчёт.</p>
+          <div class="milestone-list" id="reviewGoalsList"></div>
+          <form class="goal-add" id="reviewGoalForm">
+            <input type="text" name="title" maxlength="200" required
+                   placeholder="Например: выучить английский до B2">
+            <div class="goal-add-row">
+              <select name="area_id" id="reviewGoalArea"></select>
+              <button class="add-btn" type="submit">＋ Добавить</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Настройки -->
+      <section class="page" id="page-settings">
+        <div class="card">
+          <h2>⚙️ Оформление</h2>
+          <div class="setting-row">
+            <div class="setting-info">
+              <b>Сезонная анимация</b>
+              <span>Сейчас: <b id="seasonLabel"></b> <span id="seasonIcon"></span></span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="weatherSwitch" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <b>Снег зимой</b>
+              <span>Идущий снег на фоне</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="snowSwitch" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div class="setting-info">
+              <b>Тема</b>
+              <span>Светлая или тёмная</span>
+            </div>
+            <div class="segment theme-seg" id="themeSeg">
+              <button type="button" data-theme="dark" class="active">🌙 Тёмная</button>
+              <button type="button" data-theme="light">☀️ Светлая</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>👨‍👩‍👧 Участники</h2>
+          <p class="hint">У каждого — свои цели и своё колесо баланса</p>
+          <div id="memberList"></div>
+          <button class="btn ghost" id="addMemberBtn" type="button">＋ Добавить участника</button>
+        </div>
+        <div class="card about">
+          <h2>💡 Как пользоваться</h2>
+          <ul>
+            <li>Оцени сферы жизни в <b>колесе баланса</b> — найди, где перекос.</li>
+            <li>Ставь <b>цели на 2027</b> в слабых сферах: задавай вес и веди прогресс — колесо растёт вместе с тобой.</li>
+            <li>Копи в <b>копилке</b>, а желанные покупки собирай в <b>вишлист</b> — со ссылкой на товар и ценой.</li>
+            <li>В конце года вернись в <b>«Итоги»</b> и подведи черту.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="tabbar">
+      <button class="tab active" data-tab="goals" type="button"><span class="ico">🎯</span>Цели</button>
+      <button class="tab" data-tab="wheel" type="button"><span class="ico">☸️</span>Колесо</button>
+      <button class="tab" data-tab="savings" type="button"><span class="ico">🫙</span>Копилка</button>
+      <button class="tab" data-tab="wishes" type="button"><span class="ico">🎁</span>Вишлист</button>
+      <button class="tab" data-tab="review" type="button"><span class="ico">📔</span>Итоги</button>
+      <button class="tab" data-tab="settings" type="button"><span class="ico">⚙️</span>Настройки</button>
+    </nav>
+
+    <button class="fab" id="fab" type="button" aria-label="Новая цель">＋</button>
+  </div>
+
+  <!-- Выдвижная панель и тосты -->
+  <div class="sheet-backdrop" id="backdrop"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <!-- MAX Bridge: даёт window.WebApp внутри мини-приложения MAX (вне MAX — no-op) -->
+  <script src="https://st.max.ru/js/max-web-app.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/max.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
